@@ -1,5 +1,4 @@
 object tom {
-    var velocidadMaxima = 10
     var energia = 50
     method energia() {
       return energia
@@ -8,15 +7,15 @@ object tom {
         return energia>50
     }
     method comer(unRaton) {
-      energia = energia + (12+ unRaton.peso())
+      energia += 12+ unRaton.peso()
     }
     method correr(metros) {
       energia = energia - (metros/2)
     }
-   method velocidadMaximaActual() {
-       velocidadMaxima = 5 + (energia/10)
+    method velocidadMaxima() = 5 + (self.energia()/10)
+    method puedeCazar(distancia) {
+      
     }
-    
 
 }
 
