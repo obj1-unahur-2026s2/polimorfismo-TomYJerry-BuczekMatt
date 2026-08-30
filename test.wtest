@@ -51,4 +51,33 @@ describe "Caso de prueba" {
     assert.equals(24, tom.velocidadMaxima())
     assert.equals(190, tom.energia())
   }
+  test "Tom puede cazar a 20 metros" {
+    assert.that(tom.puedeCazar(20))
+  }
+  test "Tom no puede cazar a 100 metros" {
+    assert.notThat(tom.puedeCazar(100))
+  }
+  test "Tom caza a Jerry a 20 metros" {
+    tom.cazar(jerry, 20)
+
+    assert.equals(92, tom.energia())
+  }
+  test "Tom caza a Nibbles" {
+    tom.cazar(nibbles, 20)
+
+    assert.equals(87, tom.energia())
+  }
+  test "Perez pesa 50 inicialmente" {
+    assert.equals(50, perez.peso())
+  }
+  test "Perez pierde un diente y pesa 46" {
+    perez.perderUnDiente()
+
+    assert.equals(46, perez.peso())
+  }
+  test "Tom puede comer a Perez" {
+    tom.comer(perez)
+
+    assert.equals(112, tom.energia())
+  }
 }

@@ -13,8 +13,12 @@ object tom {
       energia = energia - (metros/2)
     }
     method velocidadMaxima() = 5 + (self.energia()/10)
-    method puedeCazar(distancia) {
-      
+    method puedeCazar(unaDistancia) {
+      return unaDistancia < energia*2
+    }
+    method cazar(unRaton, unaDistancia) {
+      self.correr(unaDistancia)
+      self.comer(unRaton)
     }
 
 }
@@ -36,5 +40,15 @@ object nibbles {
 }
 
 object perez {
+  const peso = 30
+  var cantDeDientesRecolectados = 5 // cada diente pesa 4
+
+  method peso() {
+      return peso + cantDeDientesRecolectados*4
+  }
+
+  method perderUnDiente() {
+    cantDeDientesRecolectados-=1
+  } 
 
 }
